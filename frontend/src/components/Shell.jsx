@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { ClipboardPlus, LayoutDashboard, LogOut, Menu, Moon, Sun, TrendingUp, UserRound, X } from "lucide-react";
+import { CircleHelp, ClipboardPlus, LayoutDashboard, LogOut, Menu, Moon, Sun, TrendingUp, UserRound, X } from "lucide-react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { request } from "../api";
 import { useAuth } from "../auth";
+import { GuidedTour } from "./GuidedTour";
 
 const LINKS = [
   { to: "/", label: "Today", icon: LayoutDashboard, end: true },
@@ -17,12 +18,26 @@ export function Shell({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
+  const [tourPending, setTourPending] = useState(false);
   const profile = dashboard.profile;
   const pageRef = useRef(null);
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (localStorage.getItem("fittrack-tour-pending") !== "1") return;
+    localStorage.removeItem("fittrack-tour-pending");
+    setTourOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (!tourPending || location.pathname !== "/") return;
+    setTourPending(false);
+    setTourOpen(true);
+  }, [location.pathname, tourPending]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !pageRef.current) return;
@@ -43,6 +58,15 @@ export function Shell({ children }) {
     window.location.reload();
   }
 
+  function openTour() {
+    if (location.pathname !== "/") {
+      setTourPending(true);
+      navigate("/");
+      return;
+    }
+    setTourOpen(true);
+  }
+
   return (
     <div className="app-shell">
       <aside className={open ? "sidenav open" : "sidenav"}>
@@ -56,7 +80,7 @@ export function Shell({ children }) {
             <X size={18} />
           </button>
         </div>
-        <nav className="side-links">
+        <nav className="side-links" data-tour="navigation">
           {LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className="side-link">
               <link.icon size={18} />
@@ -80,7 +104,10 @@ export function Shell({ children }) {
           <button className="icon-btn menu-btn" onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu size={18} />
           </button>
-          <div className="topbar-actions">
+          <div className="topbar-actions" data-tour="account-controls">
+            <button className="icon-btn guide-btn" onClick={openTour} aria-label="Open app guide" title="App guide">
+              <CircleHelp size={18} />
+            </button>
             <button
               className="icon-btn theme-btn"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -103,7 +130,7 @@ export function Shell({ children }) {
         </main>
       </div>
 
-      <nav className="tabbar">
+      <nav className="tabbar" data-tour="navigation">
         {LINKS.map((link) => (
           <NavLink key={link.to} to={link.to} end={link.end} className="tab-link">
             <link.icon size={18} />
@@ -111,6 +138,7 @@ export function Shell({ children }) {
           </NavLink>
         ))}
       </nav>
+      <GuidedTour open={tourOpen} onClose={() => setTourOpen(false)} />
     </div>
   );
 }

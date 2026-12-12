@@ -213,7 +213,7 @@ input:focus { border-color: rgba(214, 255, 60, 0.7); }
 .brand { display: flex; gap: 0.75rem; align-items: center; }
 .brand strong, .brand em { display: block; }
 .brand em, .who em { font-style: normal; color: var(--muted); font-size: 0.82rem; }
-.close-nav, .menu-btn, .nav-scrim, .tabbar { display: none; }
+.icon-btn.close-nav, .icon-btn.menu-btn, .nav-scrim, .tabbar { display: none; }
 .side-links { display: grid; gap: 0.35rem; }
 .side-link, .tab-link {
   display: flex;
@@ -365,36 +365,55 @@ input[type="range"] { accent-color: var(--lime); padding: 0; }
 }
 @keyframes drift { to { transform: translateX(-4%); } }
 
+.tour-overlay { position: fixed; inset: 0; z-index: 100; }
+.tour-spotlight {
+  position: fixed;
+  border: 2px solid var(--lime);
+  border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.68);
+  pointer-events: none;
+}
+.tour-card {
+  position: fixed;
+  z-index: 1;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.1rem;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.tour-card h2 { margin: 0.45rem 2rem 0.4rem 0; }
+.tour-description { color: var(--muted); line-height: 1.5; }
+.tour-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+.tour-actions { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.tour-actions > div { display: flex; gap: 0.45rem; }
+.tour-step {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+.tour-step:disabled { opacity: 0.4; cursor: default; }
+.tour-skip { border: 0; padding: 0.5rem 0; background: transparent; color: var(--muted); }
+
 @media (max-width: 980px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidenav {
-    position: fixed;
-    z-index: 20;
-    width: min(84vw, 300px);
-    transform: translateX(-105%);
-    transition: transform 0.28s ease;
-  }
-  .sidenav.open { transform: none; }
-  .close-nav, .menu-btn, .nav-scrim, .tabbar { display: grid; }
-  .menu-btn { margin-right: auto; }
-  .nav-scrim { position: fixed; inset: 0; z-index: 15; background: rgba(0,0,0,0.55); border: 0; }
-  .tabbar {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    z-index: 12;
-    grid-template-columns: repeat(4, 1fr);
-    background: rgba(14, 18, 22, 0.92);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 0.35rem;
-    backdrop-filter: blur(12px);
-  }
-  .tab-link { justify-content: center; flex-direction: column; gap: 0.15rem; font-size: 0.72rem; padding: 0.45rem 0.2rem; }
-  .page { padding-bottom: 6.2rem; }
-  .topbar { justify-content: flex-start; }
-  .topbar-actions { margin-left: auto; }
   .hero-grid, .split, .log-layout, .stat-grid, .stat-grid.three, .auth-layout, .form-grid.four { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
   .log-side { position: static; }
@@ -416,6 +435,35 @@ input[type="range"] { accent-color: var(--lime); padding: 0; }
  [data-theme="light"] .toast span { color: #c4cfb9; }
 
 @media (max-width: 640px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidenav {
+    position: fixed;
+    z-index: 20;
+    width: min(84vw, 300px);
+    transform: translateX(-105%);
+    transition: transform 0.28s ease;
+  }
+  .sidenav.open { transform: none; }
+  .icon-btn.close-nav, .icon-btn.menu-btn, .nav-scrim, .tabbar { display: grid; }
+  .menu-btn { margin-right: auto; }
+  .nav-scrim { position: fixed; inset: 0; z-index: 15; background: rgba(0,0,0,0.55); border: 0; }
+  .tabbar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 12;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(14, 18, 22, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 0.35rem;
+    backdrop-filter: blur(12px);
+  }
+  .tab-link { justify-content: center; flex-direction: column; gap: 0.15rem; font-size: 0.72rem; padding: 0.45rem 0.2rem; }
+  .page { padding-bottom: 6.2rem; }
+  .topbar { justify-content: flex-start; }
+  .topbar-actions { margin-left: auto; }
   .form-grid, .form-grid.four, .profile-metrics { grid-template-columns: 1fr 1fr; }
   .choice-grid { grid-template-columns: 1fr 1fr; }
   .video-meta { flex-direction: column; align-items: flex-start; }

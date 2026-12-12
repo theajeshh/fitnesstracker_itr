@@ -14,20 +14,20 @@ export function DashboardPage() {
 
   return (
     <div className="stack">
-      <header className="page-head">
+      <header className="page-head" data-tour="welcome">
         <div>
           <p className="kicker">{today.date}</p>
           <h1>{hello}, {profile.name.split(" ")[0]}.</h1>
           <p className="lede">{coach}</p>
         </div>
-        <div className="head-actions">
+        <div className="head-actions" data-tour="quick-actions">
           <Link className="primary-btn" to="/log?tab=food">Log a meal</Link>
           <Link className="ghost-btn" to="/log?tab=train">Log a workout</Link>
         </div>
       </header>
 
       <section className="hero-grid">
-        <article className="panel hero-ring">
+        <article className="panel hero-ring" data-tour="calorie-summary">
           <div>
             <p className="kicker">Today’s fuel</p>
             <h2>Calories</h2>
@@ -42,7 +42,7 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <section className="stat-grid">
+      <section className="stat-grid" data-tour="daily-stats">
         <Stat icon={Leaf} label="Zero-waste meals" value={eco.zero_waste_meals} note="+15 pts each" />
         <Stat icon={Droplets} label="Bottles saved" value={eco.bottles_saved} note="+10 pts each" />
         <Stat icon={Scale} label="Weight" value={`${body.current_weight} kg`} note={`BMI ${body.bmi} · ${body.bmi_label}`} />

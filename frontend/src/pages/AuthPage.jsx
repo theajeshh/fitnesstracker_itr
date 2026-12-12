@@ -85,6 +85,7 @@ export function AuthPage({ mode }) {
       setBusy(false);
       return;
     }
+    if (!loginMode) localStorage.setItem("fittrack-tour-pending", "1");
     await refresh();
     navigate("/");
   }
@@ -160,7 +161,7 @@ export function AuthPage({ mode }) {
                 <label>Weight<input name="weight" type="number" step="0.1" value={form.weight} onChange={update} required /></label>
                 <label>Target<input name="target_weight" type="number" step="0.1" value={form.target_weight} onChange={update} required /></label>
                 <label>Height<input name="height" type="number" step="0.1" value={form.height} onChange={update} required /></label>
-                <label>Goal<input name="calorie_goal" type="number" value={form.calorie_goal} onChange={update} required /></label>
+                <label>Calorie Goal<input name="calorie_goal" type="number" value={form.calorie_goal} onChange={update} required /></label>
               </div>
             </>
           )}

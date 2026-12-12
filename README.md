@@ -11,6 +11,7 @@ FitTrack is a student fitness app for daily calories, workouts, weight, and eco-
 - Track weight against a target, with BMI.
 - Earn eco-points for logging, clean plates, bottles, longer workouts, and weigh-ins.
 - Choose a persistent light or dark theme. Use the app on a phone or desktop; navigation adapts to the screen.
+- New accounts get a one-time guided tour; reopen it any time from the help icon.
 
 The sign-in screen plays a looping gym video (barbell squats). Footage is by [Tima Miroshnichenko](https://www.pexels.com/video/side-view-of-a-man-doing-barbell-squats-5319759/) on Pexels.
 
